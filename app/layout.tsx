@@ -1,16 +1,33 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Playfair_Display_SC, Raleway, Ephesis } from "next/font/google";
 import "./globals.css";
+import NavBar from "./component/NavBar";
+import Footer from "./component/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
+  variable: "--font-cormorant",
+  weight: ["300", "400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const playfairSC = Playfair_Display_SC({
   subsets: ["latin"],
+  variable: "--font-playfair-sc",
+  weight: ["400", "700"],
 });
+
+const raleway = Raleway({
+  subsets: ["latin"],
+  variable: "--font-raleway",
+  weight: ["300", "400", "500", "600", "700"],
+});
+
+const ephesis = Ephesis({
+  subsets: ["latin"],
+  variable: "--font-ephesis",
+  weight: ["400"],
+});
+
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -24,10 +41,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${cormorant.variable} ${playfairSC.variable} ${raleway.variable} ${ephesis.variable} antialiased`}
       >
+        <NavBar className="bg-white/70 absolute top-0 left-0 z-50 w-full"/>
         {children}
+        <Footer />
       </body>
     </html>
   );

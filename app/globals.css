@@ -2,25 +2,139 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+
+  /* figma color */
+
+
+  /* Brand */
+  --color-primary: #BBA085;
+  --color-primary-dark: #B58B61;
+
+  /* Base */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
+  /* Dark Text Scale */
+  --color-text-strong: #2D2D2D;
+  --color-text-main: #363636;
+  --color-text-muted: #4A4A4A;
+  --color-text-soft: #5B5B5B;
+
+  /* Neutral UI Scale */
+  --color-gray-1: #414141;
+  --color-gray-2: #484848;
+  --color-gray-3: #4F4F4F;
+  --color-gray-4: #545454;
+  --color-gray-5: #555555;
+  --color-gray-6: #585858;
+  --color-gray-7: #686868;
+  --color-gray-8: #535353;
 }
 
 @theme inline {
+
+  /* container width */
+
+  --container: 1217px;
+
+  /* default next js bg */
+
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* custom font family */
+
+  --font-cormorant: var(--font-cormorant);
+  --font-playfair-sc: var(--font-playfair-sc);
+  --font-raleway: var(--font-raleway);
+  --font-ephesis: var(--font-ephesis);
+
+  /* figma color */
+  
+
+  --color-primary: var(--color-primary);
+  --color-primary-dark: var(--color-primary-dark);
+
+  --color-white: var(--color-white);
+  --color-black: var(--color-black);
+
+  --color-text-strong: var(--color-text-strong);
+  --color-text-main: var(--color-text-main);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-soft: var(--color-text-soft);
+
+  --color-gray-1: var(--color-gray-1);
+  --color-gray-2: var(--color-gray-2);
+  --color-gray-3: var(--color-gray-3);
+  --color-gray-4: var(--color-gray-4);
+  --color-gray-5: var(--color-gray-5);
+  --color-gray-6: var(--color-gray-6);
+  --color-gray-7: var(--color-gray-7);
 }
+
+
+
+
+@layer utilities {
+  .template {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  .font-cormorant {
+    font-family: var(--font-cormorant), serif;
+  }
+  .font-playfair {
+    font-family: var(--font-playfair-sc), serif;
+  }
+  .font-raleway {
+    font-family: var(--font-raleway), sans-serif;
+  }
+  .font-ephesis {
+    font-family: var(--font-ephesis), cursive;
+  }
+}
+
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    /* --background: #0a0a0a; */
     --foreground: #ededed;
   }
+}
+
+html{
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.2;
+}
+
+/* Creative, Passionate, Artistic start section css */
+
+
+.shine-mask {
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 247, 234, 0.68) 40%,
+    rgb(253, 255, 221) 50%,
+    rgb(193, 255, 198) 60%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: shineMove 3s infinite;
+}
+
+@keyframes shineMove {
+  0% { transform: translateX(-120%); }
+  50% { transform: translateX(120%); }
+  100% { transform: translateX(120%); }
 }
